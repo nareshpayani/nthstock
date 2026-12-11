@@ -122,7 +122,7 @@ jobs:
           echo "::notice::CLAUDE_CODE_OAUTH_TOKEN is not set; conflict on #$PR left for the owner."
           gh pr edit "$PR" --repo "$GITHUB_REPOSITORY" --add-label needs-human
       - if: steps.merge.outputs.clean == 'false' && env.HAS_AGENT_TOKEN == 'true'
-        uses: anthropics/claude-code-action@42619cb7a75ded196ded275cdd529a35178bfd2c # v1
+        uses: anthropics/claude-code-action@d305b0f28abc435c6c13fb5a49abec683fbfc74f # v1
         with:
           claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
           # Commits are authored as the owner, not the app (owner decision 2026-10-21).
