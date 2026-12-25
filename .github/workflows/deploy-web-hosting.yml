@@ -108,7 +108,7 @@ jobs:
           bash tools/github/sweepPreviewChannels.sh || echo "::warning::Preview channel sweep failed"
       # Third-party and handed the service-account key, so pinned to a commit.
       - id: deploy
-        uses: FirebaseExtended/action-hosting-deploy@500ac625ca2dd40cbd15f7659af953801858032a # v0
+        uses: FirebaseExtended/action-hosting-deploy@29553fc0f0df023a63adbadd02d89f8e4011932a # v0
         with:
           repoToken: ${{ secrets.GITHUB_TOKEN }}
           firebaseServiceAccount: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
@@ -217,7 +217,7 @@ jobs:
       # The `dev` channel keeps its URL while it exists. 30 days is Firebase's longest expiry; each
       # deploy (at least the daily scheduled CI run on develop) pushes it out again.
       - id: deploy
-        uses: FirebaseExtended/action-hosting-deploy@500ac625ca2dd40cbd15f7659af953801858032a # v0
+        uses: FirebaseExtended/action-hosting-deploy@29553fc0f0df023a63adbadd02d89f8e4011932a # v0
         with:
           repoToken: ${{ secrets.GITHUB_TOKEN }}
           firebaseServiceAccount: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
@@ -309,7 +309,7 @@ jobs:
         env:
           VITE_API_MODE: msw
           VITE_MOCK_MARKET_OPEN: 'true'
-      - uses: FirebaseExtended/action-hosting-deploy@500ac625ca2dd40cbd15f7659af953801858032a # v0
+      - uses: FirebaseExtended/action-hosting-deploy@29553fc0f0df023a63adbadd02d89f8e4011932a # v0
         with:
           repoToken: ${{ secrets.GITHUB_TOKEN }}
           firebaseServiceAccount: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
